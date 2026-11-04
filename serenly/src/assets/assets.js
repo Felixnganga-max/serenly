@@ -7,7 +7,7 @@ import wb from "./wb.png";
 import br from "./br.png";
 import se from "./se.png";
 import logo from "./logo.png";
-import hero from "./hero.jpg";
+import hero from "./hero.webp";
 import heroo from "./hero.png";
 import hero1 from "./hero1.jpg";
 import hero2 from "./hero2.jpg";

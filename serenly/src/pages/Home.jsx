@@ -13,11 +13,11 @@ export default function Home() {
       <main>
         <Hero />
         <ProblemsSolutions />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <Portfolio />
         <ServiceSpotlight />
         <FAQ />
-        <ClosingCTA />
+        {/* <ClosingCTA /> */}
       </main>
     </div>
   );

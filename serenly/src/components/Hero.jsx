@@ -1,128 +1,218 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import RibbonBanner from "./RibbonBanner";
+import { ArrowUpRight, Coffee, MessageCircle } from "lucide-react";
 import assets from "../assets/assets";
+import {
+  COLLEGE_SYSTEM_URL,
+  CBE_SYSTEM_URL,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from "../lib/links";
 
-const HERO_IMG = assets.heroo;
+const HERO_IMG = assets.hero;
 
-function useParallax(speed = 0.12) {
-  const ref = useRef(null);
-  const [offset, setOffset] = useState(0);
-  useEffect(() => {
-    const onScroll = () => {
-      if (!ref.current) return;
-      setOffset(window.scrollY * speed);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [speed]);
-  return [ref, offset];
-}
+// Hero base green: a deepened brand-green so the photo can fade into it
+// seamlessly. Overlay gradients below use the same value (as rgb).
+const GREEN_BASE = "#33491f";
+const GREEN_RGB = "51,73,31";
+
+// Each question opens WhatsApp with a prefilled message.
+const QUESTIONS = [
+  { q: "Sell more online?", msg: "Hi Serenly, I want to sell more online." },
+  { q: "Need a website?", msg: "Hi Serenly, I need a website." },
+  {
+    q: "Need a business management system?",
+    msg: "Hi Serenly, I need a business management system.",
+  },
+];
 
 export default function Hero() {
   const [loaded, setLoaded] = useState(false);
-  const [imgRef, imgOffset] = useParallax(0.08);
 
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 80);
     return () => clearTimeout(t);
   }, []);
 
+  const fade = (delay = 0) => ({
+    opacity: loaded ? 1 : 0,
+    transform: loaded ? "translateY(0)" : "translateY(12px)",
+    transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
+  });
+
+  const cardBase =
+    "relative z-20 rounded-xl bg-neutral-0 shadow-lg px-4 py-3 lg:absolute";
+  const eduLink =
+    "group flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 -mx-2 text-xs font-bold text-brand-green hover:bg-brand-green/10 transition-colors";
+  const arrow =
+    "transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5";
+
   return (
-    <section className="pt-6 md:pt-8 pb-6 px-4 md:px-6 lg:px-8">
+    // 76px = floating navbar (12px gap + 64px bar). On laptops the hero fills
+    // the rest of the viewport so everything is visible at once.
+    <section className="px-3 sm:px-4 lg:px-6 pt-3 pb-4">
       <div className="w-full max-w-[1800px] mx-auto">
         <div
-          className="relative overflow-hidden rounded-soft md:rounded-[36px]"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(201,211,243,0.95) 0%, rgba(201,211,243,0.8) 100%)",
-          }}
+          className="relative flex flex-col overflow-hidden rounded-[22px] md:rounded-[28px] lg:min-h-[calc(100dvh-132px)]"
+          style={{ background: GREEN_BASE }}
         >
-          {/* Ribbon sweeps low under the copy, then climbs behind the image —
-              deliberately routed clear of the text column for legibility. */}
-          <RibbonBanner
-            text="Brand Strategy · Content · SEO · Growth"
-            bandColor="var(--color-brand-orange)"
-            textColor="#F5F5F5"
-            pathD="M -60,730 C 300,860 560,790 680,660 C 840,480 720,140 1400,60"
-            viewBox="0 0 1320 870"
-            bandWidth={70}
-            fontSize={15}
-            className="left-0 top-0 w-full h-full opacity-95"
-          />
-
-          <div className="relative grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-6 items-center px-6 sm:px-10 lg:px-14 py-10 lg:py-12">
-            {/* Copy */}
+          {/* ───────────── Body ───────────── */}
+          <div className="relative grid flex-1 lg:grid-cols-[1.02fr_0.98fr]">
+            {/* ───────────── Copy ───────────── */}
             <div
-              style={{
-                opacity: loaded ? 1 : 0,
-                transform: loaded ? "none" : "translateY(18px)",
-                transition: "opacity 0.8s ease, transform 0.8s ease",
-              }}
+              className="relative z-10 flex flex-col justify-center px-5 py-8 sm:px-8 lg:pl-12 lg:pr-4 xl:pl-16 lg:py-8"
+              style={fade(0)}
             >
-              <span className="inline-flex items-center gap-2 bg-neutral-0 text-brand-black text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-pill mb-5 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-pill bg-brand-orange" />
-                Story-First Marketing
-              </span>
-
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-brand-black max-w-lg">
-                Tell your <span className="text-brand-green">story</span>{" "}
-                online, <span className="text-brand-blue">the right way</span>
+              <h1 className="font-display text-[28px] sm:text-[38px] lg:text-[38px] xl:text-[46px] 2xl:text-[54px] leading-[1.1] text-neutral-0 max-w-2xl">
+                <span className="block text-brand-periwinkle">Serenly:</span>
+                Tell the <span className="text-brand-orange-light">story</span>{" "}
+                of your product
               </h1>
 
-              <p className="mt-5 font-body text-base md:text-lg text-brand-black/70 max-w-md leading-relaxed">
-                We turn your business into a brand people remember — through
-                content, SEO, and campaigns that tell the same story,
-                consistently, to the right people.
+              <p className="mt-4 font-body text-sm sm:text-[15px] text-neutral-0/80 max-w-md leading-relaxed">
+                We are made of stories, and definitely your product has a story.
+                This is an opportunity to tell it the correct way.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to="/contact"
-                  className="btn btn-primary btn-lg rounded-pill!"
+                  className="inline-flex items-center justify-center rounded-pill bg-brand-orange text-neutral-0 font-bold text-[13px] sm:text-sm px-6 py-3 shadow-orange hover:bg-brand-orange-light transition-colors"
                 >
-                  Let's Meet &amp; Talk
+                  Tell your story
                 </Link>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:gap-3 transition-all"
+                  className="inline-flex items-center justify-center rounded-pill border-[1.5px] border-neutral-0/70 text-neutral-0 font-bold text-[13px] sm:text-sm px-6 py-3 hover:bg-neutral-0 hover:text-brand-green-dark transition-colors"
                 >
-                  See Our Work
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  Explore Services
                 </Link>
+              </div>
+
+              {/* Quote card: three questions, each opens WhatsApp */}
+              <div className="mt-6 w-full max-w-[460px] rounded-2xl border border-neutral-0/15 bg-neutral-0/10 backdrop-blur-md px-5 py-4">
+                <span
+                  aria-hidden="true"
+                  className="block font-display text-3xl leading-[0.8] text-brand-orange-light"
+                >
+                  &ldquo;
+                </span>
+                <div className="mt-2 flex flex-col divide-y divide-neutral-0/10">
+                  {QUESTIONS.map(({ q, msg }) => (
+                    <a
+                      key={q}
+                      href={whatsappLink(msg)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 py-2 text-[13px] sm:text-sm font-bold text-neutral-0 hover:text-brand-orange-light transition-colors"
+                    >
+                      {q}
+                      <ArrowUpRight
+                        size={15}
+                        aria-hidden="true"
+                        className={`shrink-0 ${arrow}`}
+                      />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Image — capped height so the card row below stays in view */}
-            <div className="relative" ref={imgRef}>
-              <div
-                className="relative w-full h-[34vh] sm:h-[38vh] lg:h-[42vh] rounded-soft overflow-hidden shadow-2xl"
-                style={{
-                  transform: `translateY(${Math.min(imgOffset, 20)}px)`,
-                  transition: "transform 0.1s linear",
-                }}
-              >
+            {/* ───────────── Visual ───────────── */}
+            <div className="relative flex flex-col" style={fade(0.1)}>
+              {/* Photo + green fade overlay */}
+              <div className="relative h-[280px] sm:h-[380px] lg:absolute lg:inset-0 lg:h-auto">
                 <img
                   src={HERO_IMG}
                   alt="Serenly team building a client's brand story"
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover object-[60%_20%]"
+                />
+                {/* Desktop: fade from the left (copy side) into the green */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 hidden lg:block"
+                  style={{
+                    background: `linear-gradient(to right, ${GREEN_BASE} 0%, rgba(${GREEN_RGB},0.8) 14%, rgba(${GREEN_RGB},0.35) 42%, rgba(${GREEN_RGB},0) 75%)`,
+                  }}
+                />
+                {/* Mobile/tablet: fade top + bottom into the green */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 lg:hidden"
+                  style={{
+                    background: `linear-gradient(to bottom, ${GREEN_BASE} 0%, rgba(${GREEN_RGB},0) 22%, rgba(${GREEN_RGB},0) 55%, ${GREEN_BASE} 100%)`,
+                  }}
+                />
+                {/* Soft bottom shade so floating cards always sit cleanly */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 hidden h-1/3 lg:block"
+                  style={{
+                    background: `linear-gradient(to top, rgba(${GREEN_RGB},0.55), rgba(${GREEN_RGB},0))`,
+                  }}
                 />
               </div>
-              <div className="hidden sm:flex absolute -bottom-4 -left-4 items-center gap-2 bg-neutral-0 rounded-pill pl-2 pr-4 py-2 shadow-lg">
-                <span className="text-brand-green text-base">★★★★★</span>
-                <span className="text-xs font-bold text-brand-black">
-                  100+ Happy Clients
-                </span>
+
+              {/* Floating cards: stacked on mobile, spread out on laptops */}
+              <div className="relative z-20 grid gap-3 px-4 pb-6 pt-2 sm:grid-cols-3 sm:px-6 lg:contents">
+                {/* Top-right: Digitizing Education */}
+                <div className={`${cardBase} lg:right-8 lg:top-8 lg:w-[210px]`}>
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand-black">
+                    <span className="h-1.5 w-1.5 rounded-pill bg-brand-orange" />
+                    Digitizing Education
+                  </div>
+                  <div className="mt-2 flex flex-col">
+                    <a
+                      href={COLLEGE_SYSTEM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={eduLink}
+                    >
+                      College System
+                      <ArrowUpRight size={14} aria-hidden="true" className={arrow} />
+                    </a>
+                    <a
+                      href={CBE_SYSTEM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={eduLink}
+                    >
+                      CBE Learning System
+                      <ArrowUpRight size={14} aria-hidden="true" className={arrow} />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Bottom-right: grow your business + WhatsApp number */}
+                <div className={`${cardBase} lg:bottom-8 lg:right-8 lg:w-[190px]`}>
+                  <p className="text-xs font-bold leading-snug text-brand-black">
+                    Want to grow your business?
+                  </p>
+                  <a
+                    href={whatsappLink("Hi Serenly, I want to grow my business.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-orange transition-colors"
+                  >
+                    <MessageCircle size={14} aria-hidden="true" />
+                    {WHATSAPP_DISPLAY}
+                  </a>
+                </div>
+
+                {/* Bottom-left: coffee invite */}
+                <Link
+                  to="/contact"
+                  className={`${cardBase} flex items-center gap-2.5 transition-shadow hover:shadow-xl lg:bottom-8 lg:left-10 lg:w-[210px]`}
+                >
+                  <Coffee
+                    size={18}
+                    aria-hidden="true"
+                    className="shrink-0 text-brand-orange"
+                  />
+                  <span className="text-xs font-bold leading-snug text-brand-black">
+                    Want to have some coffee with us?
+                  </span>
+                </Link>
               </div>
             </div>
           </div>
