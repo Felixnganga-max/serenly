@@ -18,9 +18,12 @@ import smart from "./smart.png";
 import smm from "./smm.png";
 import fb from "./fb.png";
 import wbs from "./wbs.png";
+import it from "./it.png"
+
 
 const assets = {
   brand,
+  it,
   wbs,
   fb,
   smm,

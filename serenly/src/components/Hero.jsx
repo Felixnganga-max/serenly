@@ -1,57 +1,66 @@
 import React from "react";
-import { Phone, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { site } from "../lib/site";
-import { content } from "../lib/content";
 import { extra } from "../lib/extra";
-import { CallLink, WhatsAppLink } from "./ContactLinks";
+import { CallLink } from "./ContactLinks";
+import assets from "../assets/assets";
+import "./hero.css";
 
 export default function Hero() {
-  const h = content.hero;
   return (
-    <section id="top" className="sf-hero">
-      <div className="sf-wrap">
-        <div className="sf-panel">
-          <div className="sf-hero-grid">
-            <div className="sf-hero-copy">
-              <h1 className="sf-h1">
-                {h.title} <span className="sf-accent">{h.accent}</span>.
-              </h1>
-              <p className="sf-script sf-script-lg">{h.script}</p>
-              <p className="sf-lead">{h.line}</p>
-              <div className="sf-actions">
-                <CallLink section="hero" className="sf-btn sf-btn-orange">
-                  <Phone size={18} aria-hidden="true" /> Call {site.phoneDisplay}
-                </CallLink>
-                <WhatsAppLink section="hero" message={h.waMessage} className="sf-btn sf-btn-blue">
-                  <MessageCircle size={18} aria-hidden="true" /> WhatsApp me
-                </WhatsAppLink>
-              </div>
-              <p className="sf-hint">{site.saveHint}</p>
-            </div>
+    <section id="top" className="hx">
+      {/* Photo fills the right side and fades into the blue on its left edge */}
+      <div className="hx-bg">
+        <img
+          src={assets.it}
+          alt="Sir Felix, IT support and websites in Nairobi"
+          className="hx-img"
+          fetchPriority="high"
+          onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+        />
+      </div>
+      {/* Blue fade under the navbar so it reads over the photo */}
+      <div className="hx-top" aria-hidden="true" />
 
-            <div className="sf-hero-visual">
-              <div className="sf-circle" aria-hidden="true" />
-              <picture>
-                <source media="(max-width: 1023px)" srcSet={site.heroImageMobile} />
-                <img
-                  src={site.heroImage}
-                  alt={h.alt}
-                  className="sf-hero-img"
-                  fetchPriority="high"
-                  onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
-                />
-              </picture>
+      <div className="hx-inner">
+        <div className="hx-copy">
+
+          <h1 className="hx-h1">
+            <span>Fixing IT/Laptop</span>
+            <span>problems</span>
+          </h1>
+          <p className="hx-sub">for you, your friends and your relatives.</p>
+          <p className="hx-lead">I'm Sir Felix. When you have IT issues, I'm the guy you call.</p>
+
+          <div className="hx-actions">
+            <Link to="/contact" className="hx-btn hx-btn-solid">
+              Contact me
+              <span className="hx-btn-dot" aria-hidden="true"><ArrowUpRight size={16} /></span>
+            </Link>
+            <Link to="/services" className="hx-btn hx-btn-outline">
+              Services
+              <span className="hx-btn-dot hx-btn-dot-orange" aria-hidden="true"><ArrowUpRight size={16} /></span>
+            </Link>
+
+            <div className="hx-call">
+              <span className="hx-call-ico" aria-hidden="true"><Phone size={18} /></span>
+              <div>
+                <span className="hx-call-label">Call Sir Felix</span>
+                <CallLink section="hero" className="hx-call-num">{site.phoneDisplay}</CallLink>
+              </div>
             </div>
           </div>
 
-          {/* Three quick-jump tabs along the bottom edge of the panel */}
-          <ul className="sf-tabs">
-            {extra.tabs.map(([label, href]) => (
-              <li key={href}><a href={href}>{label}</a></li>
-            ))}
-          </ul>
+          <p className="hx-hint">{site.saveHint}</p>
         </div>
       </div>
+
+      <ul className="hx-tabs">
+        {extra.tabs.map(([label, href]) => (
+          <li key={href}><a href={href}>{label}</a></li>
+        ))}
+      </ul>
     </section>
   );
 }

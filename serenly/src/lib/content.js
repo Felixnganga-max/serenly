@@ -10,9 +10,8 @@ const u = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&
 
 export const content = {
   hero: {
-    title: "Fixing your",
-    accent: "IT problems",
-    script: "For you, your friends and your relatives.",
+    title: "Fixing IT/Laptop problems",
+    accent: "For you, your friends and your relatives, not forgetting your office",
     line: "I'm Sir Felix. When you have IT issues, I'm the guy you call.",
     alt: "Sir Felix holding his flyer",
     waMessage: "Hi Sir Felix, I need help with IT: ",

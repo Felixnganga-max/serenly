@@ -1,0 +1,194 @@
+/* Blue + orange + white only. Colours come from your index.css tokens. */
+:root {
+  --hx-bg: var(--color-brand-blue-dark, #0043ad);
+  --hx-accent: var(--color-brand-orange, #ef6905);
+  --hx-ink: var(--color-brand-black, #2e2910);
+  --hx-glass: rgba(255, 255, 255, 0.12);
+  --hx-glass-line: rgba(255, 255, 255, 0.24);
+  --hx-pad: clamp(1rem, 3.5vw, 4rem); /* same side padding as the navbar */
+  --hx-nav: 72px;                      /* navbar height; the hero starts below it */
+}
+
+.hx {
+  position: relative; background: var(--hx-bg); color: #fff; overflow: hidden;
+  padding-top: calc(var(--hx-nav) + clamp(1rem, 2.5vw, 2rem));
+}
+
+/* ---- Photo: right side. The fade is on the photo's OWN left and top edges,
+   so it works for any image shape. ---- */
+.hx-bg {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 64%;
+  display: flex; justify-content: flex-end; align-items: flex-end;
+}
+.hx-img {
+  display: block; width: auto; max-width: 100%;
+  margin-top: calc(var(--hx-nav) + 1rem);
+  height: calc(100% - var(--hx-nav) - 1rem);
+  object-fit: cover; object-position: right bottom;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%), linear-gradient(to bottom, transparent 0, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 40%), linear-gradient(to bottom, transparent 0, #000 16%);
+  mask-composite: intersect;
+}
+/* Fade under the navbar, so white links stay readable over the photo */
+.hx-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 200px; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--hx-bg), transparent);
+}
+
+/* ---- Copy ---- */
+.hx-inner {
+  position: relative; z-index: 2; padding: 0 var(--hx-pad);
+  min-height: clamp(440px, 34vw, 620px); display: flex; align-items: center;
+}
+.hx-copy { padding-bottom: clamp(1rem, 3vw, 2.5rem); max-width: 40rem; }
+
+.hx-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
+  padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.875rem;
+  background: var(--hx-glass); border: 1px solid var(--hx-glass-line);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.hx-chip i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--hx-accent); }
+
+.hx-h1 {
+  font-family: var(--font-body); text-transform: uppercase;
+  font-size: clamp(2rem, 1.1rem + 3vw, 3.5rem);
+  line-height: 1.05; font-weight: 700; letter-spacing: 0; margin: 0;
+}
+.hx-h1 span { display: block; }
+.hx-sub {
+  font-size: clamp(1.05rem, 0.85rem + 0.9vw, 1.5rem);
+  line-height: 1.25; font-weight: 500; color: rgba(255, 255, 255, 0.92); margin: 0.75rem 0 0;
+}
+.hx-lead {
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  line-height: 1.6; color: rgba(255, 255, 255, 0.82); margin: 0.75rem 0 0; max-width: 30rem;
+}
+
+/* ---- Buttons: both orange family ---- */
+.hx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+.hx-btn {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  padding: 0.3rem 0.3rem 0.3rem 1.25rem; border-radius: 999px;
+  font-size: clamp(0.9rem, 0.86rem + 0.15vw, 1rem); font-weight: 600; text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.hx-btn:hover { transform: translateY(-1px); }
+.hx-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 999px; }
+.hx-btn-dot { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--hx-ink); color: #fff; }
+.hx-btn-solid { background: var(--hx-accent); color: var(--hx-ink); }
+.hx-btn-outline { background: transparent; color: #fff; border: 1.5px solid var(--hx-accent); }
+.hx-btn-dot-orange { background: var(--hx-accent); color: var(--hx-ink); }
+
+/* Call block next to the buttons, like the inspiration */
+.hx-call { display: flex; align-items: center; gap: 0.7rem; }
+.hx-call-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--hx-accent); color: var(--hx-ink); }
+.hx-call-label { display: block; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.8); line-height: 1.2; }
+.hx-call-num { font-size: 1.05rem; font-weight: 600; color: #fff; text-decoration: none; }
+.hx-hint { margin: 0.9rem 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.72); }
+
+/* ---- Glass tabs ---- */
+.hx-tabs {
+  position: relative; z-index: 2; list-style: none; margin: 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-start;
+  padding: 0.5rem var(--hx-pad) 1.5rem;
+}
+.hx-tabs a {
+  display: block; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.9rem; color: #fff; text-decoration: none;
+  background: var(--hx-glass); border: 1px solid var(--hx-glass-line);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.hx-tabs a:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ---- Phones and tablets: text first, photo below, fading upward ---- */
+@media (max-width: 1023px) {
+  .hx { display: flex; flex-direction: column; }
+  .hx-inner { order: 1; min-height: 0; }
+  .hx-bg { order: 2; position: relative; width: 100%; height: 340px; }
+  .hx-img {
+    width: 100%; height: 100%; margin-top: 0; object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+    mask-composite: add;
+  }
+  .hx-top { height: 120px; }
+  .hx-tabs { order: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .hx-btn { transition: none; } }
+
+/* ---- Navbar on the Home page: part of the hero ----
+   Transparent over the hero at the top. After scrolling it becomes a fixed frosted bar.
+   !important is deliberate: the existing .nb-* rules were winning. */
+.nb-header.nb-dark {
+  position: absolute !important; top: 2.5rem !important; left: 0; right: 0; width: 100%;
+  z-index: 80; background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+.nb-header.nb-dark .nb-bar { background: transparent !important; }
+.nb-header.nb-dark.is-scrolled {
+  position: fixed !important; top: 0 !important;
+  background: color-mix(in srgb, var(--hx-bg) 78%, transparent) !important;
+  border-bottom: 1px solid var(--hx-glass-line) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+}
+.nb-header.nb-dark .nb-link,
+.nb-header.nb-dark .nb-ico,
+.nb-header.nb-dark .nb-logo { color: #fff !important; }
+.nb-header.nb-dark .nb-link::after { background: var(--hx-accent) !important; }
+.nb-header.nb-dark .nb-ico:hover { background: var(--hx-glass); }
+.nb-header.nb-dark .nb-cta { background: var(--hx-accent) !important; color: var(--hx-ink) !important; }
+
+/* ================= Our Work page ================= */
+.ow-hero .hx-inner { min-height: 0; padding-bottom: clamp(1rem, 2.5vw, 2rem); }
+
+.ow-list { display: grid; gap: clamp(1.25rem, 3vw, 2.25rem); padding: clamp(1.5rem, 4vw, 3.5rem) var(--hx-pad); }
+.ow-panel { scroll-margin-top: 96px; }
+
+.ow-card {
+  display: grid; grid-template-columns: 1fr; overflow: hidden;
+  background: var(--hx-bg); color: #fff; border-radius: var(--radius-soft, 28px);
+}
+.ow-copy {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+.ow-title {
+  font-family: var(--font-body); text-transform: uppercase; font-weight: 700; line-height: 1.08; margin: 1rem 0 0;
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.5rem); color: #fff;
+}
+.ow-blurb {
+  margin: 0.75rem 0 0; max-width: 28rem; color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem); line-height: 1.6;
+}
+
+/* Screenshot: fills its side and fades into the blue panel */
+.ow-shot { position: relative; min-height: 260px; background: color-mix(in srgb, #fff 8%, var(--hx-bg)); }
+.ow-shot img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+}
+@media (min-width: 1024px) {
+  .ow-card { grid-template-columns: 5fr 7fr; min-height: 440px; }
+  .ow-card.is-flip { grid-template-columns: 7fr 5fr; }
+  .ow-card.is-flip .ow-copy { order: 2; }
+  .ow-shot img {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 35%);
+    mask-image: linear-gradient(to right, transparent 0, #000 35%);
+  }
+  .ow-card.is-flip .ow-shot img {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 35%);
+    mask-image: linear-gradient(to left, transparent 0, #000 35%);
+  }
+}
+
+.ow-cta {
+  margin: 0 var(--hx-pad) clamp(2rem, 5vw, 4rem); padding: clamp(1.75rem, 4vw, 3.5rem);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+  background: var(--hx-bg); color: #fff; border-radius: var(--radius-soft, 28px);
+}
+.ow-cta h2 {
+  font-family: var(--font-body); text-transform: uppercase; font-weight: 700; line-height: 1.1; margin: 0; max-width: 24ch; color: #fff;
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
+}

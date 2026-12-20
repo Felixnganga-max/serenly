@@ -14,6 +14,7 @@ import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
 import EduCorePage from "./pages/EduCorePage";
 import Services from "./pages/Services";
+import OurWork from "./pages/OurWork";
 import ScrollToHash from "./components/ScrollToHash";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminOverview from "./pages/admin/AdminOverview";
@@ -42,6 +43,7 @@ function App() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/our-work" element={<OurWork />} />
           <Route path="/branding" element={<Brand />} />
           <Route path="/web-dev" element={<Solutions />} />
           <Route path="/our-system" element={<EduCorePage />} />
