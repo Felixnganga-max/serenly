@@ -1,0 +1,125 @@
+/* Sir Felix home page: Finovate-style structure in the Serenly brand.
+   Colours and fonts mirror index.css (Marcellus + Dosis, orange / blue / green).
+   Import after index.css:
+     import "./index.css";
+     import "./styles/sir-felix.css";
+     import "./styles/sir-felix-layout.css";
+   Values are written out here (not var(--color-*)) because Tailwind v4 only
+   emits theme variables that a utility actually uses. */
+
+:root {
+  --bg: #f5f5f5;          /* brand off-white */
+  --panel: #e9e8e3;       /* big rounded section panels */
+  --card: #f5f5f5;        /* cards sitting on panels */
+  --line: #d8d6cf;
+  --heading: #2e2910;     /* brand black */
+  --text: #524e3f;
+  --black: #2e2910;
+  --orange: #ef6905;
+  --orange-deep: #c25604; /* orange for large text on light */
+  --orange-ink: #a84a03;  /* orange for small text on light (AA) */
+  --blue: #0055da;
+  --green: #5b7e3c;
+  --band: #445e2c;        /* brand green dark: the deep band, like Finovate's */
+  --circle: #c9d3f3;      /* brand periwinkle */
+  --f-head: "Marcellus", Georgia, serif;
+  --f-body: "Dosis", system-ui, sans-serif;
+  --r-panel: 28px;
+  --r-card: 20px;
+}
+[data-theme="dark"] {
+  --bg: #1c1809;
+  --panel: #221d0d;
+  --card: #2a2410;
+  --line: rgba(255, 255, 255, 0.12);
+  --heading: #f5f5f5;
+  --text: rgba(245, 245, 245, 0.78);
+  --orange-deep: #ff8a2e;
+  --orange-ink: #ff8a2e;
+  --circle: #2d3358;
+}
+
+.sf { background: var(--bg); color: var(--text); font-family: var(--f-body); font-size: 1.0625rem; }
+.sf-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+
+/* ───────── Type ───────── */
+.sf-h1, .sf-h2, .sf-h3 { font-family: var(--f-head); font-weight: 400; color: var(--heading); letter-spacing: -0.01em; line-height: 1.08; }
+.sf-h1 { font-size: clamp(2.5rem, 8.5vw, 4.75rem); }
+.sf-h2 { font-size: clamp(2rem, 5.5vw, 3.25rem); }
+.sf-h3 { font-size: 1.5rem; margin: 16px 0 8px; }
+.sf-accent { color: var(--orange-deep); }
+/* Section tag: small pill above the heading */
+.sf-script { display: inline-block; padding: 5px 14px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font: 600 0.8125rem/1.2 var(--f-body); color: var(--heading); }
+.sf-script.sf-script-lg { display: block; padding: 0; margin: 16px 0 0; border: 0; border-radius: 0; background: none; font-size: clamp(1.25rem, 3.5vw, 1.6rem); font-weight: 600; color: var(--orange-ink); }
+.sf-lead { font-size: 1.2rem; line-height: 1.55; color: var(--text); max-width: 34rem; margin-top: 16px; }
+.sf-body { font-size: 1.0625rem; line-height: 1.6; color: var(--text); max-width: 38rem; }
+.sf-small { font-size: 0.95rem; line-height: 1.5; color: var(--text); margin-top: 8px; max-width: 38rem; }
+.sf-label { font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+.sf-hint { font-size: 0.95rem; margin-top: 12px; color: var(--text); }
+.sf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sf-mt { margin-top: 24px; }
+
+/* ───────── Layout ───────── */
+.sf-section { padding-block: 16px; }
+.sf-alt { background: none; }
+.sf-split { display: grid; gap: 28px; }
+.sf-head .sf-body { margin-top: 12px; }
+.sf-grid { display: grid; gap: 14px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 640px) { .sf-grid-2 { grid-template-columns: 1fr 1fr; } .sf-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) {
+  .sf-section { padding-block: 20px; }
+  .sf-split { grid-template-columns: 5fr 7fr; gap: 56px; }
+  .sf-head { position: sticky; top: 96px; align-self: start; }
+}
+
+/* ───────── Cards, buttons, chips ───────── */
+.sf-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px; }
+.sf-row { display: flex; align-items: flex-start; gap: 14px; font-weight: 600; color: var(--heading); line-height: 1.35; }
+.sf-icon { color: var(--blue); flex: none; }
+[data-theme="dark"] .sf-icon { color: #8fb0ff; }
+.sf-icons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; border: 1px solid transparent; border-radius: 999px; font: 700 1rem/1 var(--f-body); cursor: pointer; text-decoration: none; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+.sf-btn-orange { background: var(--orange); color: var(--black); }
+.sf-btn-orange:hover { background: #ff8a2e; }
+.sf-btn-blue { background: var(--blue); color: #f5f5f5; }
+.sf-btn-blue:hover { background: #0043ad; }
+.sf-btn:disabled { background: transparent; color: var(--text); border-color: var(--line); cursor: not-allowed; }
+.sf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.sf-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.sf-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--heading); font: 600 1rem/1 var(--f-body); cursor: pointer; }
+.sf-chip:hover { border-color: var(--heading); }
+.sf-chip.is-on { background: var(--black); color: #f5f5f5; border-color: var(--black); }
+[data-theme="dark"] .sf-chip.is-on { background: var(--orange); color: var(--black); border-color: var(--orange); }
+.sf-chip-static { cursor: default; }
+.sf-chip-static:hover { border-color: var(--line); }
+.sf-badge { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: var(--orange); color: var(--black); font-size: 0.85rem; font-weight: 700; }
+
+/* ───────── Hero ───────── */
+.sf-hero-grid { display: grid; gap: 24px; align-items: center; }
+.sf-hero-visual { position: relative; display: grid; place-items: end center; min-height: 320px; }
+.sf-circle { position: absolute; inset: auto 0 0 0; margin-inline: auto; width: min(88%, 440px); aspect-ratio: 1; background: var(--circle); border-radius: 50%; }
+.sf-hero-img { position: relative; max-height: 420px; width: auto; max-width: 100%; object-fit: contain; }
+@media (min-width: 1024px) {
+  .sf-hero-grid { grid-template-columns: 6fr 5fr; gap: 48px; }
+  .sf-hero-visual { min-height: 540px; }
+  .sf-circle { width: min(100%, 500px); }
+  .sf-hero-img { max-height: 580px; }
+}
+.sf-ph { display: grid; place-items: center; background: var(--circle); color: var(--heading); font-weight: 700; text-align: center; padding: 16px; border-radius: 14px; }
+
+/* ───────── Printing carousel ───────── */
+.sf-carousel { padding: 0; overflow: hidden; }
+.sf-slide { padding: 16px; animation: sf-fade 0.5s ease both; }
+.sf-slide-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: grid; border-radius: 14px; }
+.sf-slide .sf-h3 { margin: 16px 0 0; }
+.sf-controls { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.sf-dots { display: flex; gap: 4px; }
+.sf-dot { position: relative; width: 24px; height: 24px; background: none; border: 0; cursor: pointer; }
+.sf-dot::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--line); }
+.sf-dot.is-on::after { background: var(--orange); }
+.sf-icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--heading); cursor: pointer; }
+.sf-icon-btn:hover { border-color: var(--heading); }
+@keyframes sf-fade { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sf-slide { animation: none; } }

@@ -1,13 +1,13 @@
-// Single source of truth for external links and contact details.
-// Place this file at src/config/links.js
+import { site } from "../lib/site";
+
+// Call and WhatsApp (number comes from src/config/site.js)
+export const callLink = `tel:${site.phoneIntl}`;
+export const whatsappLink = (message = "") =>
+  `https://wa.me/${site.waNumber}?text=${encodeURIComponent(message)}`;
+
+// Kept so any older page that still imports it keeps working
+export const WHATSAPP_DISPLAY = site.phoneDisplay;
+
+// The Navbar needs these two.
 export const COLLEGE_SYSTEM_URL = "https://portal-beige-gamma.vercel.app/login";
-export const CBE_SYSTEM_URL = "https://gray-mongoose-179197.hostingersite.com/";
-
-// WhatsApp: 0797743366 in international format (Kenya, +254), no "+" or spaces
-export const WHATSAPP_NUMBER = "254797743366";
-export const WHATSAPP_DISPLAY = "0797 743 366";
-
-export const whatsappLink = (text) =>
-  `https://wa.me/${WHATSAPP_NUMBER}${
-    text ? `?text=${encodeURIComponent(text)}` : ""
-  }`;
+export const CBE_SYSTEM_URL = "https://scholarly.co.ke/";
